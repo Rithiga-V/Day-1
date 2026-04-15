@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .form {
+      margin-bottom: 20px;
+    }
+
+    input {
+      display: block;
+      margin: 10px auto;
+      padding: 10px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      width: 250px;
+      margin: 20px auto;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Student Form</h1>
+
+  <!-- Exercise 5: Form UI -->
+  <div class="form">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="course" placeholder="Enter Course">
+    <button onclick="handleSubmit()">Submit</button>
+  </div>
+
+  <!-- Student Card Container -->
+  <div id="cardContainer"></div>
+
+  <script>
+    // Exercise 3: State (simulated using variables)
+    let state = {
+      name: "",
+      course: ""
+    };
+
+    // Exercise 1: "Component" (function)
+    function StudentCard(name, course, status) {
+      return `
+        <div class="card">
+          <h2>${name}</h2>
+          <p>Course: ${course}</p>
+          <p>Status: ${status}</p>
+        </div>
+      `;
+    }
+
+    // Exercise 4: Event Handling
+    function handleSubmit() {
+      // Get input values
+      state.name = document.getElementById("name").value;
+      state.course = document.getElementById("course").value;
+
+      // Log input (Exercise 4)
+      console.log("Name:", state.name);
+      console.log("Course:", state.course);
+
+      // Exercise 2: Props (passing data to component)
+      const cardHTML = StudentCard(state.name, state.course, "Active");
+
+      // Render card
+      document.getElementById("cardContainer").innerHTML = cardHTML;
+    }
+  </script>
+
+</body>
+</html>
